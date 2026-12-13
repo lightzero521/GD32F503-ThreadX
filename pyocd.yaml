@@ -1,0 +1,6 @@
+# pyOCD project config. Run commands from the repo root.
+pack: D:/mcu-env/packs/gd32f50x.pack
+target_override: gd32f503ve
+frequency: 4000000
+dap_protocol: swd
+auto_unlock: false

@@ -1,0 +1,89 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Configure Debug",
+      "type": "process",
+      "command": "cmake",
+      "args": ["--preset", "debug"],
+      "problemMatcher": []
+    },
+    {
+      "label": "Build Debug",
+      "type": "process",
+      "command": "cmake",
+      "args": ["--build", "--preset", "debug"],
+      "problemMatcher": [],
+      "group": { "kind": "build", "isDefault": true }
+    },
+    {
+      "label": "Rebuild Debug",
+      "type": "process",
+      "command": "cmake",
+      "args": ["--build", "--preset", "debug", "--clean-first"],
+      "problemMatcher": []
+    },
+    {
+      "label": "Configure Release",
+      "type": "process",
+      "command": "cmake",
+      "args": ["--preset", "release"],
+      "problemMatcher": []
+    },
+    {
+      "label": "Build Release",
+      "type": "process",
+      "command": "cmake",
+      "args": ["--build", "--preset", "release"],
+      "problemMatcher": [],
+      "group": "build"
+    },
+    {
+      "label": "Rebuild Release",
+      "type": "process",
+      "command": "cmake",
+      "args": ["--build", "--preset", "release", "--clean-first"],
+      "problemMatcher": []
+    },
+    {
+      "label": "Flash DAPLink",
+      "type": "process",
+      "command": "pyocd",
+      "args": [
+        "load", "--pack", "D:/mcu-env/packs/gd32f50x.pack", "-t", "gd32f503ve", "-f", "4000000",
+        "-O", "dap_protocol=swd", "-O", "auto_unlock=false",
+        "-e", "sector", "bringup_GD32F503.hex"
+      ],
+      "options": { "cwd": "${workspaceFolder}/build/${input:firmware}/output" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Flash J-Link",
+      "type": "process",
+      "command": "powershell.exe",
+      "args": [
+        "-NoProfile", "-NonInteractive", "-Command",
+        "if (!(Test-Path -LiteralPath 'bringup_GD32F503.hex' -PathType Leaf)) { throw 'Missing bringup_GD32F503.hex' };",
+        "$jlink = if (Get-Command JLink.exe -ErrorAction Ignore) { 'JLink.exe' } else { Join-Path $env:ProgramFiles 'SEGGER\\JLink\\JLink.exe' };",
+        "'r','h','loadfile bringup_GD32F503.hex','r','g','exit' | & $jlink -Device GD32F503VET6 -If SWD -Speed 4000 -AutoConnect 1 -ExitOnError 1 -NoGui 1; exit $LASTEXITCODE"
+      ],
+      "options": { "cwd": "${workspaceFolder}/build/${input:firmware}/output" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Clean All",
+      "type": "shell",
+      "command": "Remove-Item -Recurse -Force build -ErrorAction SilentlyContinue",
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "firmware",
+      "type": "pickString",
+      "description": "选择已编译的固件",
+      "options": ["debug", "release"],
+      "default": "debug"
+    }
+  ]
+}

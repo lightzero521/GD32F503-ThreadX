@@ -1,0 +1,51 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "J-Link 下载并调试",
+      "type": "cortex-debug",
+      "request": "launch",
+      "servertype": "jlink",
+      "device": "GD32F503VET6",
+      "interface": "swd",
+      "serverArgs": ["-speed", "4000"],
+      "cwd": "${workspaceFolder}",
+      "executable": "${workspaceFolder}/build/debug/output/bringup_GD32F503.elf",
+      "preLaunchTask": "Build Debug",
+      "runToEntryPoint": "main"
+    },
+    {
+      "name": "J-Link 附加调试",
+      "type": "cortex-debug",
+      "request": "attach",
+      "servertype": "jlink",
+      "device": "GD32F503VET6",
+      "interface": "swd",
+      "serverArgs": ["-speed", "4000"],
+      "cwd": "${workspaceFolder}",
+      "executable": "${workspaceFolder}/build/debug/output/bringup_GD32F503.elf"
+    },
+    {
+      "name": "DAPLink 下载并调试",
+      "type": "cortex-debug",
+      "request": "launch",
+      "servertype": "pyocd",
+      "targetId": "gd32f503ve",
+      "serverArgs": ["--pack", "D:/mcu-env/packs/gd32f50x.pack", "-f", "4000000", "-O", "dap_protocol=swd", "-O", "auto_unlock=false"],
+      "cwd": "${workspaceFolder}",
+      "executable": "${workspaceFolder}/build/debug/output/bringup_GD32F503.elf",
+      "preLaunchTask": "Build Debug",
+      "runToEntryPoint": "main"
+    },
+    {
+      "name": "DAPLink 附加调试",
+      "type": "cortex-debug",
+      "request": "attach",
+      "servertype": "pyocd",
+      "targetId": "gd32f503ve",
+      "serverArgs": ["--pack", "D:/mcu-env/packs/gd32f50x.pack", "-f", "4000000", "-O", "dap_protocol=swd", "-O", "auto_unlock=false"],
+      "cwd": "${workspaceFolder}",
+      "executable": "${workspaceFolder}/build/debug/output/bringup_GD32F503.elf"
+    }
+  ]
+}

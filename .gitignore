@@ -1,0 +1,29 @@
+# Build
+build/
+CMakeUserPresets.json
+
+# Firmware artifacts
+*.elf
+*.hex
+*.bin
+*.map
+*.o
+*.obj
+*.a
+
+# IDE
+.vs/
+.idea/
+*.user
+*.suo
+.cursor
+
+docs/ref/
+docs/*.pdf
+
+# Local IDE state from bundled examples
+*.uvoptx
+*.uvgui
+*.uvguix*
+*.axf
+__pycache__/
